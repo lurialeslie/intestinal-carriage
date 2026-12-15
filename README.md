@@ -1,44 +1,38 @@
-# Intestinal carriage and neonatal sepsis due to ESBL- and carbapenemase-producing *Klebsiella pneumoniae* and *Escherichia coli* in Douala, Cameroon
+# Data dictionary
 
-Data and analysis code for the article:
+File: `neonatal_sepsis_douala_deidentified.xlsx`. One row per neonate in `Questionnaire` (n = 111 questionnaires; 107 neonates were sampled, 4 sampled neonates have no questionnaire, 8 questionnaires have no sample). One row per isolate, or per negative specimen, in `Isolats` (n = 190 rows, 107 neonates). Missing values are empty cells.
 
-> Mande SM, Founou RC, Koubissak Mbende P, Meli JV, Pepong Yedjou LS, Mbichekue D, Atsafack Zobou A, Noukeu Njinkui D, Balepna JI, Ndom MS, Gnagoumgoumo C, Ngouadjeu E, Founou LL.
-> *Intestinal carriage and neonatal sepsis associated with ESBL and carbapenemase-producing Klebsiella pneumoniae and Escherichia coli in Douala, Cameroon.* Submitted to BMC Infectious Diseases (2026).
+Neonate identifier `ID_Patient`: study code, first digit = hospital (3 = HLD Laquintinie, 4 = HGD Douala General, 7 = HGOPED Gynaeco-Obstetric and Paediatric Hospital). Column names are those of the original French-language database.
 
-Cross-sectional study of 107 neonates with suspected sepsis sampled in three hospitals in Douala (blood culture and stool), with phenotypic resistance, PCR resistance genes and ERIC-PCR typing.
-
-## Contents
-
-| Path | What it is |
+## Sheet `Isolats`
+| Column | Meaning |
 |---|---|
-| `data/neonatal_sepsis_douala_deidentified.xlsx` | De-identified study data (4 sheets: Isolats, Questionnaire, Genes, ERIC) |
-| `data/README.md` | Data dictionary and description of what was removed or masked |
-| `code/analysis_neonatal_sepsis.R` | Single R script producing the statistics, tables and figures of the article |
-| `LICENSE` | MIT licence (code). The data are released under CC BY 4.0, see below |
+| `Décès` | 1 = neonate died, 0 = survived |
+| `ID_Patient` | Neonate study code |
+| `Résultat_Analyse_Echantillon` | Culture result of the specimen: Positif / Négatif |
+| `ID_Isolat` | Isolate code (key to sheets `Genes` and `ERIC`); empty for negative specimens |
+| `Espece` | Species of the isolate |
+| `Sexe` | F / M |
+| `Age (jours)` | Age in days at sampling (day 1 = first day of life) |
+| `Site_collecte` | Hospital (HLD / HGD / HGOPED, Douala) |
+| `Prelevement` | Specimen: Sang (blood) / Selles (stool) |
+| `Prise_ATB` | Antibiotics before sampling: oui / non / inconnu |
+| `ESBL` | ESBL producer (double-disk synergy test): oui / non / na |
+| `KPC` | Growth on CHROMagar KPC (screening medium): oui / non / na |
+| `AK, CN, CIP, SXT, CAZ, TOB, AMC, LEV, AMP, CTX, IMI, MRP, CFM` | Disk diffusion, EUCAST 2025: 0 = susceptible, 1 = resistant, 2 = susceptible at increased exposure |
 
-## Reproducing the analysis
+## Sheet `Questionnaire`
+Clinical and maternal questionnaire (answers kept as recorded, in French; bins as collected). `Service` is the neonatal unit (Int = inborn, Ext = outborn, Préma = preterm unit). `Âge_gestationnel`, `poids_naissance` and Apgar are recorded in categories. `Trouble_ thermorégulation`, `Détresse _respiratoire`, `Fièvre peripartale`: 1 = yes, 0 = no. "Ne sais pas" / "Je ne sais pas" = don't know (treated as missing in the analysis).
 
-1. Install R (4.3.3 was used). Required packages are installed automatically if missing: `readxl`, `dplyr`, `tidyr`, `stringr`, `purrr`, `ggplot2`, `scales`, `patchwork`, `flextable`, `officer`.
-2. Open R in the root folder of this repository and run:
+`Delai_admission_prelevement_jours` = days between admission and sampling, computed from the original dates (calendar dates are not shared). Three values are negative (3N023, 3N073, 3N076): the admission date was entered after the sampling date in the source database; these neonates are not used for any time-based result.
 
-```r
-source("code/analysis_neonatal_sepsis.R")
-```
+**Masked columns.** `Âge du parent ou tuteur légal (ans)`, `Quartier de résidence`, `Niveau d’éducation`, `Statut matrimonial`, `Profession`, `Revenu mensuel (FCFA)`: every recorded answer is replaced by `Recorded`; empty cells and "don't know" answers are kept, so that the completeness reported in Table S1 can be reproduced without releasing the values.
 
-Tables (`.csv`, `.docx`) are written to `results/tableaux/` and figures to `results/figures/`. Odds ratios come from Firth's penalised logistic regression, implemented in the function `firth()` of the script.
+## Sheet `Genes`
+PCR results per isolate (`ID_Isolat`): `NDM`, `VIM`, `KPC`, `OXA-48`, `CTX-M`, `TEM`; 1 = detected, 0 = not detected, empty = not tested. Only part of the isolates were tested (see Table S4 of the article); an empty cell is not a negative result.
 
-## Data availability and privacy
+## Sheet `ERIC`
+Isolates typed by ERIC-PCR: `Date _Prélèvement` (specimen date), `Type_Echant` (Sang / Selles), `code isolats` (isolate code), `Code_Mol` (ERIC profile code, E = E. coli, K = K. pneumoniae), and the PCR results as in `Genes`.
 
-The workbook contains only the variables needed to reproduce the article. Participants are identified by study codes only (for example `3N001`; the first digit gives the hospital: 3 = Laquintinie, 4 = Douala General, 7 = Gynaeco-Obstetric and Paediatric Hospital).
-Names, contact details, hospital numbers, free text, the parents' socio-demographic details, calendar dates of admission and questionnaire, death dates and laboratory sample numbers were removed. The only calendar dates kept are the specimen dates of the ERIC-PCR typed isolates (needed for Figure S2). See `data/README.md`.
-
-The complete study database is available from the corresponding author on reasonable request, subject to ethical approval.
-
-## Licence
-
-- Code: MIT (see `LICENSE`).
-- Data: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Please cite the article above.
-
-## Contact
-
-Corresponding author: Luria Leslie Founou.
+## Removed from the original database
+Contact and metadata sheet, death-information sheet (dates and free text), data dictionary sheet, laboratory sample numbers and freezer positions, constant descriptor columns, all other questionnaire fields (free text, dates, laboratory values, hygiene details not used in the analysis).
