@@ -1,40 +1,44 @@
-# Intestinal Carriage — article data and code
+# Intestinal carriage and neonatal sepsis due to ESBL- and carbapenemase-producing *Klebsiella pneumoniae* and *Escherichia coli* in Douala, Cameroon
 
-This repository is intended to make the data and code associated with a research article available and reproducible. It is being prepared; article-specific details and files should be added before citing it as a complete data release.
+Data and analysis code for the article:
 
-## Article
+> Mande SM, Founou RC, Koubissak Mbende P, Meli JV, Pepong Yedjou LS, Mbichekue D, Atsafack Zobou A, Noukeu Njinkui D, Balepna JI, Ndom MS, Gnagoumgoumo C, Ngouadjeu E, Founou LL.
+> *Intestinal carriage and neonatal sepsis associated with ESBL and carbapenemase-producing Klebsiella pneumoniae and Escherichia coli in Douala, Cameroon.* Submitted to BMC Infectious Diseases (2026).
 
-- **Title:** [Add the article title]
-- **Authors:** [Add authors in publication order]
-- **Affiliation(s):** [Add author affiliations]
-- **Journal / publication status:** [Add journal, DOI, or preprint link when available]
+Cross-sectional study of 107 neonates with suspected sepsis sampled in three hospitals in Douala (blood culture and stool), with phenotypic resistance, PCR resistance genes and ERIC-PCR typing.
 
-## Repository contents
+## Contents
 
-- `data/` — data files and accompanying documentation. See [`data/README.md`](data/README.md).
-- `code/` — analysis and other code used for the article (to be added).
-- `README.md` — project overview and data-use notes.
+| Path | What it is |
+|---|---|
+| `data/neonatal_sepsis_douala_deidentified.xlsx` | De-identified study data (4 sheets: Isolats, Questionnaire, Genes, ERIC) |
+| `data/README.md` | Data dictionary and description of what was removed or masked |
+| `code/analysis_neonatal_sepsis.R` | Single R script producing the statistics, tables and figures of the article |
+| `LICENSE` | MIT licence (code). The data are released under CC BY 4.0, see below |
 
-Only list files here once they have actually been added. Include a data dictionary and explain which files are raw, processed, or analysis-ready.
+## Reproducing the analysis
+
+1. Install R (4.3.3 was used). Required packages are installed automatically if missing: `readxl`, `dplyr`, `tidyr`, `stringr`, `purrr`, `ggplot2`, `scales`, `patchwork`, `flextable`, `officer`.
+2. Open R in the root folder of this repository and run:
+
+```r
+source("code/analysis_neonatal_sepsis.R")
+```
+
+Tables (`.csv`, `.docx`) are written to `results/tableaux/` and figures to `results/figures/`. Odds ratios come from Firth's penalised logistic regression, implemented in the function `firth()` of the script.
 
 ## Data availability and privacy
 
-Before uploading, confirm that sharing each file is permitted by participant consent, ethics approval, applicable law, and any data-use agreements. This is especially important for health or microbiological study data. Do **not** publish names, contact details, medical record numbers, exact dates or locations, free-text identifiers, or other information that could identify a participant. Removing names alone may not sufficiently de-identify a dataset.
+The workbook contains only the variables needed to reproduce the article. Participants are identified by study codes only (for example `3N001`; the first digit gives the hospital: 3 = Laquintinie, 4 = Douala General, 7 = Gynaeco-Obstetric and Paediatric Hospital).
+Names, contact details, hospital numbers, free text, the parents' socio-demographic details, calendar dates of admission and questionnaire, death dates and laboratory sample numbers were removed. The only calendar dates kept are the specimen dates of the ERIC-PCR typed isolates (needed for Figure S2). See `data/README.md`.
 
-Because this repository is public, anyone can download its contents. Deleting a file later does not reliably remove it from Git history or existing copies. If data are sensitive, restricted, or too large, use an approved controlled-access data repository and put access instructions or a persistent link here instead of uploading the data to GitHub. Do not upload credentials, secrets, or private keys.
+The complete study database is available from the corresponding author on reasonable request, subject to ethical approval.
 
-## Reproducing the analyses
+## Licence
 
-Add the analysis scripts to `code/` and document the software, versions, inputs, and commands needed to reproduce results. Then replace this section with the exact steps, for example:
+- Code: MIT (see `LICENSE`).
+- Data: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Please cite the article above.
 
-```text
-[Add prerequisites and commands to reproduce the analyses]
-```
+## Contact
 
-## Citation
-
-Please cite the associated article. If no article DOI is available yet, cite this repository using its persistent archive DOI once a release has been archived (for example, through Zenodo). Add the final citation here.
-
-## License
-
-Add an appropriate license for the code and data before inviting reuse. Code and data may need different licenses; do not assume that permission to publish data also permits unrestricted reuse.
+Corresponding author: Luria Leslie Founou.
